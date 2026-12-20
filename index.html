@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mäuserätsel</title>
+<meta name="description" content="A comic-style riddle website: solve ten riddles to unlock a story and a comic for each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1 id="site-title">Mäuserätsel</h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+  </div>
+</header>
+
+<nav class="chapters" aria-label="Riddles">
+  <ol id="chapter-list"></ol>
+</nav>
+
+<main id="stage" class="stage" tabindex="-1"></main>
+
+<footer class="foot">
+  <button type="button" class="link" id="reset-btn">zurücksetzen</button>
+</footer>
+
+<dialog id="confirm" class="panel">
+  <p class="d-title">Zurücksetzen?</p>
+  <p>Alle gelösten Rätsel werden wieder gesperrt.</p>
+  <div class="row">
+    <button type="button" class="btn" value="no" id="c-no">Weiterspielen</button>
+    <button type="button" class="btn red" id="c-yes">Ja, zurücksetzen</button>
+  </div>
+</dialog>
+
+<dialog id="lightbox" class="lightbox">
+  <button type="button" class="close" id="lb-close" aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+</dialog>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
