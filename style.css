@@ -116,3 +116,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 [hidden]{display:none!important}
 
 .finale-story{text-align:start;white-space:pre-line;max-width:760px;margin:8px auto 30px;background:var(--paper);border:var(--line);box-shadow:4px 4px 0 var(--ink);padding:16px 22px;transform:rotate(-.4deg);font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+
+.strikeable{white-space:normal}
+.strikeable .line{display:block;cursor:pointer;border-radius:4px;padding:0 4px;margin:0 -4px;transition:background .1s,opacity .1s;text-decoration-thickness:3px}
+.strikeable .line:hover{background:var(--sky)}
+.strikeable .line.struck{text-decoration:line-through;text-decoration-color:var(--red);opacity:.45}
+.strike-tip{font-size:16px;opacity:.7;margin:-12px 0 18px}

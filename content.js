@@ -108,6 +108,8 @@ window.SITE = {
           "– Die Gouda essende Maus hat eine Nachbarsmaus, die Wasser trinkt.\n" +
           "" +
           "Wer ist mit dem Fisch befreundet?",
+      // clicking a line of this riddle crosses it out (and clicking again undoes it)
+      strikeLines: true,
       answers: ["Mäusewaldmaus", "die Mäusewaldmaus", "mäusewaldmaus", "die Maus aus dem Mäusewald"],
       hint: "Zeichne die Häuser auf.",
       title: "2",

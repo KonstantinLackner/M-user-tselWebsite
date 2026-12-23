@@ -56,11 +56,31 @@
     }).join("");
   }
 
+  // ---------- crossing out lines (riddles with strikeLines: true) ----------
+  const strikeKey = i => "maeuseraetsel-struck-" + i;
+  const getStruck = i => { try { return JSON.parse(localStorage.getItem(strikeKey(i))) || []; } catch (e) { return []; } };
+  const setStruck = (i, a) => { try { localStorage.setItem(strikeKey(i), JSON.stringify(a)); } catch (e) {} };
+  function riddleText(r, i) {
+    if (!r.strikeLines) return `<p class="riddle">${esc(r.question)}</p>`;
+    const struck = getStruck(i);
+    const lines = String(r.question).split("\n").map((l, j) => l.trim()
+      ? `<span class="line${struck.includes(j) ? " struck" : ""}" data-line="${j}" role="button" tabindex="0" aria-pressed="${struck.includes(j)}">${esc(l)}</span>`
+      : "<br>").join("");
+    return `<p class="riddle strikeable">${lines}</p><p class="strike-tip">Tipp: Tippe auf eine Zeile, um sie durchzustreichen.</p>`;
+  }
+  function toggleLine(el) {
+    const j = +el.dataset.line, a = getStruck(active), k = a.indexOf(j);
+    if (k < 0) a.push(j); else a.splice(k, 1);
+    setStruck(active, a);
+    el.classList.toggle("struck", k < 0);
+    el.setAttribute("aria-pressed", String(k < 0));
+  }
+
   function riddleView(i) {
     const r = R[i];
     const panel = `<section class="panel">
       <div class="cap">Rätsel ${i + 1} von ${N}</div>
-      <p class="riddle">${esc(r.question)}</p>
+      ${riddleText(r, i)}
       <form class="answer" id="answer-form" autocomplete="off">
         <label class="sr" for="answer" hidden>Your answer</label>
         <input id="answer" name="answer" placeholder="Die KM antwortete..." aria-label="Your answer" autocapitalize="off" spellcheck="false">
@@ -150,6 +170,8 @@
 
   // ---------- events ----------
   document.addEventListener("click", e => {
+    const line = e.target.closest(".line[data-line]");
+    if (line) return toggleLine(line);
     const tile = e.target.closest(".tile");
     if (tile && !tile.disabled) return go(+tile.dataset.i);
     const g = e.target.closest("[data-go]");
@@ -165,6 +187,8 @@
   document.addEventListener("keydown", e => {
     const comic = e.target.closest && e.target.closest(".comic:not(.missing)");
     if (comic && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLightbox(comic); }
+    const line = e.target.closest && e.target.closest(".line[data-line]");
+    if (line && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleLine(line); }
   });
 
   document.addEventListener("submit", e => {
@@ -198,6 +222,7 @@
   $("c-no").addEventListener("click", () => $("confirm").close());
   $("c-yes").addEventListener("click", () => {
     solved = 0; active = 0; save();
+    R.forEach((_, i) => { try { localStorage.removeItem(strikeKey(i)); } catch (e) {} });
     $("confirm").close();
     render();
   });
